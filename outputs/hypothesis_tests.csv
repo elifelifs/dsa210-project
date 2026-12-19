@@ -1,0 +1,6 @@
+id,hypothesis,events,observed,random_calendar,p,p_holm,significant
+H1,More messages about a course in the 48 h before its exam,9,9.914,0.977,0.0005,0.0025,True
+H2,"In the 0-2 days before an exam, most course messages are about that exam's course",9,0.74,0.147,0.0005,0.0025,True
+H3,More late-night (00-05) messages in the 48 h before an exam,9,0.189,0.125,0.2892,0.5487,False
+H4,Fewer messages about a course in the week after its exam,9,0.572,0.975,0.1899,0.5487,False
+H5,More messages about a course in the 48 h before its presentation or demo,3,1.498,0.948,0.1829,0.5487,False

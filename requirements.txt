@@ -1,0 +1,7 @@
+pandas>=2.0
+numpy
+scikit-learn
+scipy
+matplotlib
+icalendar>=5.0
+jupyter
