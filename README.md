@@ -57,6 +57,11 @@ H1 and H2 also hold when every message in a conversation gets the conversation's
 
 ```
 analysis.ipynb      the full analysis, from raw exports to tests
+src/                reusable code imported by the notebook
+  config.py           courses, semester dates, data location
+  parsing.py          reads the Claude and ChatGPT exports, builds exchanges
+  labelling.py        course lexicon, labelling steps, accuracy check
+  calendar_events.py  reads the .ics calendar, tags course and event type
 gold_dev.csv        hand labels used while building the labeller (exchange IDs only)
 gold_test.csv       held-out hand labels for the accuracy check (exchange IDs only)
 requirements.txt    Python packages
@@ -74,11 +79,11 @@ DSA DATA/
 └── calendardata.ics
 ```
 
-Point the notebook to that folder with the `DSA_DATA_DIR` environment variable, then run all cells:
+The notebook looks for it at `~/Desktop/DSA DATA` by default. To use another location, set the `DSA_DATA_DIR` environment variable. Then run all cells:
 
 ```bash
 pip install -r requirements.txt
-export DSA_DATA_DIR="/path/to/DSA DATA"
+export DSA_DATA_DIR="/path/to/DSA DATA"   # only if the data is somewhere else
 jupyter notebook analysis.ipynb
 ```
 
