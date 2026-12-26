@@ -1,0 +1,10 @@
+# Python and Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Raw personal data must never be committed (it lives in DSA DATA, outside this repo)
+conversations*.json
+*.ics
