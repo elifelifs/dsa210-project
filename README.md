@@ -45,6 +45,25 @@ Courses: CS 308, CS 449, DSA 210, MATH 306, ACC 201, MGMT 201, MKTG 301, ENS 491
 
 H1 and H2 also hold when every message in a conversation gets the conversation's main course.
 
+### Figures
+
+**Messages per day, by course, with calendar events.** Most tall bars sit just before an exam marker (▼).
+
+![Daily messages by course](outputs/fig1_daily_by_course.png)
+
+**Activity lined up on each event** (1 = a normal day for that course). Exam preparation peaks on the day before the exam; presentations and meetings show no comparable run-up.
+
+![Event-aligned activity](outputs/fig2_event_aligned.png)
+
+**H1: the 48 hours before an exam.** The red line is my real calendar; the grey bars are the same exams moved to random times.
+
+![H1 permutation test](outputs/fig5_H1_null.png)
+
+**H2: the next exam decides the course.** Share of course messages about the next exam's course, by days until that exam, and the same test against shuffled exam schedules.
+
+![Share of messages about the next exam's course](outputs/fig3_next_exam_share.png)
+![H2 permutation test](outputs/fig6_H2_null.png)
+
 **Conclusion.** My AI use for a course is driven by its exam date. It switches on in the last two days and switches to whichever exam comes next.
 
 **Limitations.**
