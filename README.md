@@ -84,6 +84,7 @@ src/                reusable code imported by the notebook
 gold_dev.csv        hand labels used while building the labeller (exchange IDs only)
 gold_test.csv       held-out hand labels for the accuracy check (exchange IDs only)
 requirements.txt    Python packages
+tests/              unit tests for the calendar parsing (run with pytest)
 outputs/            figures and aggregate tables (no message text)
 ```
 
@@ -105,6 +106,8 @@ pip install -r requirements.txt
 export DSA_DATA_DIR="/path/to/DSA DATA"   # only if the data is somewhere else
 jupyter notebook analysis.ipynb
 ```
+
+The calendar parsing has unit tests (`tests/`); run them with `pytest` from the repository folder.
 
 ## Privacy
 

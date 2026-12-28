@@ -8,3 +8,4 @@ __pycache__/
 # Raw personal data must never be committed (it lives in DSA DATA, outside this repo)
 conversations*.json
 *.ics
+.pytest_cache/
