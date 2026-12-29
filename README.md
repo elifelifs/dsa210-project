@@ -43,7 +43,7 @@ Courses: CS 308, CS 449, DSA 210, MATH 306, ACC 201, MGMT 201, MKTG 301, ENS 491
 | H4 | Fewer messages about a course in the week after its exam | 0.55 | Not significant |
 | H5 | More messages before presentations or demos | 0.55 | Not significant (only 3 so far) |
 
-H1 and H2 also hold when every message in a conversation gets the conversation's main course.
+H1 and H2 also hold when every message in a conversation gets the conversation's main course. H1 also holds with 24- and 72-hour windows instead of 48 hours (12.3× and 7.4× the usual rate, both p = 0.0005).
 
 ### Figures
 
