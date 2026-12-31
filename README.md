@@ -4,6 +4,16 @@
 
 This project links my own Claude and ChatGPT chat history to my calendar. Each conversation is labelled with the course it is about, and the timing of those messages is compared with my exams, presentations, deadlines and meetings. The question: *does my AI use for a course follow that course's calendar?*
 
+## Key findings
+
+- **Yes, it follows the exam calendar.** In the 48 hours before an exam I send about **10×** my usual number of messages about that course (Holm-corrected p = 0.0025). This holds for all 9 exams and for 24- and 72-hour windows too.
+- **The next exam takes over.** In the 0–2 days before an exam, **74%** of my course-related AI messages are about that exam's course, against 15% if the exams are shuffled between courses (p = 0.0025).
+- **The calendar alone predicts the course.** Without reading any text, a random forest names the right course for **61%** of exchanges, against 21% for always guessing the most common course. What matters most is how soon each course's next event is.
+- **Deadlines don't do it.** SUCourse homework and project deadlines show no run-up: in the 48 hours before one I send fewer messages about that course than usual (about 0.3×).
+- **No effect found** for late-night use before exams, a drop after exams, or presentations.
+
+Data: about 5,800 messages in 340 conversations (October–December 2026) and 31 course events from my calendar plus 33 deadlines, quizzes and in-class exercises from SUCourse. Course labels are about 90% accurate on a held-out hand-labelled sample.
+
 ## Data
 
 All the data is my own. None of it is in this repository.
@@ -13,8 +23,9 @@ All the data is my own. None of it is in this repository.
 | ChatGPT | Every message with a timestamp | Settings → Data controls → Export data |
 | Claude | Every message with a timestamp | Settings → Privacy → Export data |
 | Apple Calendar | Exams, presentations, deadlines, meetings | Exported as `.ics` |
+| SUCourse | Homework and project deadlines, quizzes, in-class exercises | Copied by hand from the Calendar month view into `data/sucourse_events.csv` (in this repository) |
 
-Scope: this semester only (messages from 1 October 2026; the export ends on 18 December 2026). That is about 5,800 messages in 340 conversations, and 32 course events.
+Scope: this semester only (messages from 1 October 2026; the export ends on 18 December 2026). That is about 5,800 messages in 340 conversations, and 31 course events in my calendar, plus 33 entries from SUCourse.
 
 Courses: CS 308, CS 449, DSA 210, MATH 306, ACC 201, MGMT 201, MKTG 301, ENS 491.
 
@@ -29,7 +40,7 @@ Courses: CS 308, CS 449, DSA 210, MATH 306, ACC 201, MGMT 201, MKTG 301, ENS 491
 
    The labelling is transparent and fully reproducible; I chose it over a small LLM, which is slow on a laptop and weak in Turkish.
 3. **Validation.** Two hand-labelled samples check the labels. The held-out test set (126 exchanges) is about 90% correct.
-4. **Calendar.** Events are matched to courses and types. A time or date written in the event title overrides the placeholder slot.
+4. **Calendar.** Events are matched to courses and types. A time or date written in the event title overrides the placeholder slot. SUCourse deadlines are added from `data/sucourse_events.csv`; rows where the time of day had to be filled in are marked `assumed`.
 5. **Exploration.** Daily activity per course, activity lined up on each event, share of messages about the next exam's course, and time of day.
 6. **Hypothesis tests.** Five hypotheses, each with a permutation test. The test moves the events to random times (or shuffles which course has which exam date) and compares the result with my real calendar. P-values are Holm-corrected for multiple testing.
 7. **Machine learning.** Logistic regression and a random forest predict each exchange's course from calendar and clock features only, compared with two baselines.
@@ -46,6 +57,8 @@ Courses: CS 308, CS 449, DSA 210, MATH 306, ACC 201, MGMT 201, MKTG 301, ENS 491
 
 H1 and H2 also hold when every message in a conversation gets the conversation's main course. H1 also holds with 24- and 72-hour windows instead of 48 hours (12.3× and 7.4× the usual rate, both p = 0.0005).
 
+**Extension: SUCourse deadlines (H6).** The same test as H1 on the 12 SUCourse deadlines before the export ended gives 0.3× the usual rate (p = 0.95): no run-up. My AI use follows exams, not homework or project deadlines. This test was added after the other five, so it is reported separately.
+
 **Prediction from the calendar alone.** A random forest that sees only calendar and clock features (days until each course's next exam or event, days since its last exam, hour, weekday) names the right course for 61% of exchanges. Always guessing the most common course gets 21%, and the H2 rule (the course whose exam comes next) gets 40%. Most of the information is in how soon each course's next event is (5-fold cross-validation, with each day kept in a single fold).
 
 ### Figures
@@ -54,7 +67,7 @@ H1 and H2 also hold when every message in a conversation gets the conversation's
 
 ![Daily messages by course](outputs/fig1_daily_by_course.png)
 
-**Activity lined up on each event** (1 = a normal day for that course). Exam preparation peaks on the day before the exam; presentations and meetings show no comparable run-up.
+**Activity lined up on each event** (1 = a normal day for that course). Exam preparation peaks on the day before the exam; presentations, SUCourse deadlines and meetings show no comparable run-up.
 
 ![Event-aligned activity](outputs/fig2_event_aligned.png)
 
@@ -75,7 +88,7 @@ H1 and H2 also hold when every message in a conversation gets the conversation's
 
 **Limitations.**
 - One person and one semester, with 9 exams.
-- The calendar lacks quizzes and homework deadlines.
+- SUCourse deadlines were copied by hand; for a few, the time of day had to be filled in.
 - The labels are about 90% accurate.
 - The analysis is exploratory: the hypotheses were chosen after looking at the data.
 
@@ -88,6 +101,7 @@ src/                reusable code imported by the notebook
   parsing.py          reads the Claude and ChatGPT exports, builds exchanges
   labelling.py        course lexicon, labelling steps, accuracy check
   calendar_events.py  reads the .ics calendar, tags course and event type
+data/sucourse_events.csv  deadlines, quizzes and in-class exercises copied from SUCourse
 gold_dev.csv        hand labels used while building the labeller (exchange IDs only)
 gold_test.csv       held-out hand labels for the accuracy check (exchange IDs only)
 requirements.txt    Python packages

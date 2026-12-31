@@ -23,6 +23,9 @@ EVENT_TYPE = [     # first match wins
     ('deadline',     r'submission|sumbission|teslim|proje\b'),
     ('meeting',      r'toplant|meeting|grup'),
 ]
+# Calendar entries whose date was wrong in the calendar itself: title -> real date.
+DATE_FIXES = {'FINAL PRSENTATION CS449': '2026-12-22'}   # the CS449 final presentation took place on 22 Dec
+
 TR_MONTHS = {'ocak': 1, 'şubat': 2, 'mart': 3, 'nisan': 4, 'mayıs': 5, 'haziran': 6, 'temmuz': 7,
              'ağustos': 8, 'eylül': 9, 'ekim': 10, 'kasım': 11, 'aralık': 12}
 
@@ -71,6 +74,24 @@ def load_events(ics_path, start, end, observed_until, tz=TZ):
     events['course'] = events.title.map(tag_course)
     events['type'] = events.title.map(tag_type)
     events['start'] = [corrected_start(s, t) for s, t in zip(events.cal_start, events.title)]
+    for title, day in DATE_FIXES.items():
+        hit = events.title == title
+        events.loc[hit, 'start'] = [pd.Timestamp(f'{day} {s:%H:%M}', tz=tz) for s in events.loc[hit, 'start']]
     events['date'] = events.start.dt.normalize()
     events['observed'] = events.start <= observed_until
+    events['source'] = 'calendar'
     return events.reset_index(drop=True)
+
+
+def load_sucourse(csv_path, start, end, observed_until, tz=TZ):
+    """Course deadlines, quizzes and in-class exercises copied by hand from the SUCourse calendar
+    (month view), which the personal calendar does not contain. Midterms are left out of the file
+    because they are already in the calendar. `assumed` marks rows where the time of day was not
+    visible in SUCourse and was filled in by hand."""
+    ev = pd.read_csv(csv_path, dtype=str, keep_default_na=False)
+    ev['start'] = pd.to_datetime(ev.start).dt.tz_localize(tz)
+    ev = ev[(ev.start >= start) & (ev.start <= end)].copy()
+    ev['date'] = ev.start.dt.normalize()
+    ev['observed'] = ev.start <= observed_until
+    ev['source'] = 'sucourse'
+    return ev.reset_index(drop=True)

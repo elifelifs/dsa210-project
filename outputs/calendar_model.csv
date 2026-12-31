@@ -1,5 +1,5 @@
 model,accuracy,macro F1
 baseline: always the most common course,0.213,
 baseline: the course whose exam comes next,0.398,
-logistic regression,0.529,0.451
-random forest,0.607,0.54
+logistic regression,0.521,0.458
+random forest,0.611,0.546

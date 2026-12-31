@@ -63,3 +63,26 @@ def test_tag_course(title, course):
 ])
 def test_tag_type(title, kind):
     assert tag_type(title) == kind
+
+
+# ---- the SUCourse deadlines file ------------------------------------------------------------------
+from src.calendar_events import load_sucourse
+from src.config import COURSES
+
+SUCOURSE = load_sucourse('data/sucourse_events.csv', at('2026-10-01'), at('2027-01-17'),
+                         observed_until=at('2026-12-18 23:00'))
+
+
+def test_sucourse_courses_and_types_are_known():
+    assert set(SUCOURSE.course) <= set(COURSES)
+    assert set(SUCOURSE.type) <= {'deadline', 'quiz', 'in-class'}
+
+
+def test_sucourse_has_no_midterms():          # midterms come from the personal calendar only
+    assert not SUCOURSE.title.str.contains('midterm', case=False).any()
+
+
+def test_sucourse_observed_flag():
+    cut = at('2026-12-18 23:00')
+    assert SUCOURSE.loc[SUCOURSE.start <= cut, 'observed'].all()
+    assert not SUCOURSE.loc[SUCOURSE.start > cut, 'observed'].any()
