@@ -1,0 +1,16 @@
+# Runs the unit tests on every push. The tests only use the code and data/sucourse_events.csv,
+# never the private chat exports, so they can run on GitHub.
+name: tests
+
+on: [push, pull_request]
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pandas==2.3.3 numpy==2.2.6 icalendar==7.3.3 pytest==8.3.5
+      - run: pytest -q
