@@ -1,5 +1,7 @@
 # When do I ask AI about each course?
 
+[![tests](https://github.com/elifelifs/dsa210-project/actions/workflows/tests.yml/badge.svg)](https://github.com/elifelifs/dsa210-project/actions/workflows/tests.yml)
+
 **DSA 210 – Introduction to Data Science, Fall 2026–27 · Elif Sena Akşit**
 
 This project links my own Claude and ChatGPT chat history to my calendar. Each conversation is labelled with the course it is about, and the timing of those messages is compared with my exams, presentations, deadlines and meetings. The question: *does my AI use for a course follow that course's calendar?*
@@ -79,6 +81,10 @@ H1 and H2 also hold when every message in a conversation gets the conversation's
 
 ![Share of messages about the next exam's course](outputs/fig3_next_exam_share.png)
 ![H2 permutation test](outputs/fig6_H2_null.png)
+
+**H6: SUCourse deadlines.** The same test as H1 around homework and project deadlines. My real calendar (red line) sits below almost all random calendars: no run-up before deadlines.
+
+![H6 permutation test](outputs/fig8_H6_deadlines_null.png)
 
 **Which calendar information predicts the course.** Accuracy drop when each kind of feature is shuffled.
 
